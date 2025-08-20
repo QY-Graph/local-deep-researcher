@@ -1,4 +1,9 @@
 import json
+import os
+
+for var in ("ALL_PROXY", "HTTP_PROXY", "HTTPS_PROXY",
+            "all_proxy", "http_proxy", "https_proxy"):
+    os.environ.pop(var, None)
 
 from pydantic import BaseModel, Field
 from typing_extensions import Literal
@@ -86,6 +91,7 @@ def generate_search_query_with_structured_output(
         try:
             parsed_json = json.loads(content)
             search_query = parsed_json.get(json_query_field)
+            print(f"search_query: {search_query}")
             if not search_query:
                 return {"search_query": fallback_query}
             return {"search_query": search_query}
